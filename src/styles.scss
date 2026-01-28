@@ -1,1 +1,45 @@
-/* You can add global styles to this file, and also import other style files */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+}
+.no-data{
+    color: grey;
+    padding: 20px;
+}
+
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* INFO */
+/* INFO */
+.mat-mdc-snack-bar-container.snackbar-info .mdc-snackbar__surface,
+.mat-mdc-snack-bar-container.snackbar-info .mdc-snackbar__label,
+.mat-mdc-snack-bar-container.snackbar-info button.mdc-button {
+  background-color: rgb(255, 187, 0) !important;
+  color: white !important;
+}
+
+/* ERROR */
+.mat-mdc-snack-bar-container.snackbar-error .mdc-snackbar__surface,
+.mat-mdc-snack-bar-container.snackbar-error .mdc-snackbar__label,
+.mat-mdc-snack-bar-container.snackbar-error button.mdc-button {
+  background-color: #dc3545 !important;
+  color: white !important;
+}
+
+/* SUCCESS */
+.mat-mdc-snack-bar-container.snackbar-success .mdc-snackbar__surface,
+.mat-mdc-snack-bar-container.snackbar-success .mdc-snackbar__label,
+.mat-mdc-snack-bar-container.snackbar-success button.mdc-button {
+  background-color: rgb(29, 185, 84) !important;
+  color: white !important;
+}
+
+
+
+
+

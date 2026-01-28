@@ -1,0 +1,78 @@
+<div class="user" *ngIf="user">
+
+  <!-- USER INFO SECTION -->
+  <div class="user-info">
+    
+    <!-- LEFT SIDE DETAILS -->
+    <div class="user-details">
+      <h2>{{ user.name }}</h2>
+
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Date of Birth:</strong> {{ user.dob }}</p>
+      <p><strong>Role:</strong> {{ user.role }}</p>
+      <p>
+        <strong>Status:</strong> 
+        <span [class.active]="user.status === 'ACTIVE'" 
+              [class.blocked]="user.status === 'BLOCKED'">
+          {{ user.status }}
+        </span>
+      </p>
+
+      <p><strong>Account Created:</strong> {{ user.createdAt | date }}</p>
+    </div>
+
+    <!-- RIGHT SIDE IMAGE -->
+    <div class="user-image">
+      <img 
+        *ngIf="user.displayPic; else noPic" 
+        [src]="user.displayPic"
+        alt="User Image">
+
+      <ng-template #noPic>
+        <div class="placeholder-pic">No Image</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-buttons">
+    <button *ngIf="user.status === 'ACTIVE'" class="block" (click)="blockUser(user.id)">
+      Block
+    </button>
+
+    <button *ngIf="user.status === 'BLOCKED'" class="activate" (click)="activateUser(user.id)">
+      Activate
+    </button>
+
+    <button class="delete" (click)="deleteUser()">
+      Delete
+    </button>
+  </div>
+
+<div class="creator-earnings" *ngIf="user.role === 'CREATOR'">
+     <span class="material-icons">payments</span>
+    <p>₹{{ creatorEarnings }}</p>
+    <label>Earnings</label>
+    </div>
+  <!-- CREATOR INFO -->
+  <div class="creator-info" *ngIf="user.role === 'CREATOR'">
+
+    
+
+    <div class="creator-series">
+      <h3>Series By {{user.name}}</h3>
+
+      <div class="series-item" 
+     *ngFor="let series of creatorSeries"
+     (click)="goToSeries(series.id)">
+
+  <img [src]="series.thumbnail || 'assets/default-series.png'" alt="Series Image" />
+
+  <div class="series-title">{{ series.title }}</div>
+</div>
+
+    </div>
+
+  </div>
+
+</div>

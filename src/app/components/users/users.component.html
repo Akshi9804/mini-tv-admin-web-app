@@ -1,0 +1,49 @@
+<div class="users_page">
+  <h1>Users</h1>
+
+  <div class="users_content">
+
+    <!-- CUSTOM TABS -->
+    <div class="tabs">
+      <div 
+        class="tab" 
+        [class.active]="activeTab === 'users'"
+        (click)="switchTab('users')">
+        Users
+      </div>
+
+      <div 
+        class="tab" 
+        [class.active]="activeTab === 'creators'"
+        (click)="switchTab('creators')">
+        Creators
+      </div>
+    </div>
+
+    <!-- CUSTOM TABLE -->
+    <div class="table">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr 
+            *ngFor="let user of (activeTab === 'users' ? regularUsers : creators)" 
+            (click)="onRowClick(user)">
+            
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+</div>

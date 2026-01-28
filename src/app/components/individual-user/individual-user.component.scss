@@ -1,0 +1,165 @@
+.user {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* USER INFO LAYOUT */
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.user-details {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.user-details h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+/* STATUS COLORS */
+.active {
+  color: rgb(29, 185, 84);
+  font-weight: 600;
+}
+
+.blocked {
+  color: rgb(220, 0, 0);
+  font-weight: 600;
+}
+
+/* USER IMAGE */
+.user-image img {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+
+.placeholder-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  background: #f3f3f3;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #666;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.action-buttons button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+}
+
+.block {
+  background: rgb(255, 80, 80);
+}
+
+.activate {
+  background: rgb(29, 185, 84);
+}
+
+.delete {
+  background: rgb(90, 90, 90);
+}
+
+/* CREATOR INFO */
+.creator-info {
+  display: flex;
+  gap: 20px;
+}
+.creator-series{
+    h3{
+        font-size: 20px;
+    }
+}
+
+.creator-info > div {
+  flex: 1;
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+}
+.series-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid #e3e3e3;
+}
+
+.series-item:hover {
+  background: rgba(29, 185, 84, 0.15);
+  transform: translateY(-2px);
+}
+
+.series-item img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.series-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+.creator-earnings{
+    background: white;
+      padding: 18px 25px;
+      border-radius: 14px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 250px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+      }
+
+      .material-icons {
+        font-size: 2rem;
+        color: rgb(29, 185, 84);
+      }
+
+      p {
+        font-size: 1.4rem;
+        margin: 8px 0;
+        font-weight: 600;
+      }
+
+      label {
+        font-size: 0.9rem;
+      }
+}
+

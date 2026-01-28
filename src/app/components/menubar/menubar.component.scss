@@ -1,0 +1,77 @@
+.menubar {
+  background-color: black; 
+  height: 100vh; 
+  width: 227px !important;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "Poppins", sans-serif;
+  margin-bottom: -101%;
+  padding-bottom: 101%; 
+  position: fixed;
+  z-index: 2;
+  
+  .logo-box{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  .logo {
+   width: 80px;
+   align-items: center;
+   border-radius: 50%;
+   margin-top: 20px;
+  }
+  }
+
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none; // Remove default list styling
+    width: 100%; // Full width for better alignment
+  }
+
+  li {
+    margin-bottom: 5px; // Spacing between menu items
+    padding-left: 10px;
+    overflow: hidden; // Ensure rounded edges are clean
+    transition: all 0.3s ease;
+    padding-right: 20px; // Smooth hover transition
+    
+    &.active {
+      background-color: rgb(29, 185, 84); // Highlight active item
+    }
+
+    &:hover {
+      background-color: rgba(29, 185, 84, 0.7); // Lighter hover effect
+      cursor: pointer;
+      padding-left: 18px;
+    }
+  }
+
+  a {
+    display: block;
+    padding: 15px 0px; // Internal spacing for menu items
+    text-decoration: none; // Remove underline
+    color: white;
+    padding-right: 5px;
+    font-size: 1rem;
+    font-weight: 300;
+    transition: color 0.3s ease; // Smooth text color transition
+
+    &:hover {
+      color: #cce7ff; // Slightly lighter color on hover
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .logo{
+    width: 150px;
+  }
+}
+
+//#6E27C5
+//#1DB954
+//rgba(29, 185, 84)

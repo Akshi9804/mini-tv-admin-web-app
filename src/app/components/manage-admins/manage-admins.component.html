@@ -1,0 +1,32 @@
+<div class="manage-admins">
+<h1>Admins</h1>
+<div class="add-admin">
+<button>Add Admin</button>
+</div>
+
+<!-- CUSTOM TABLE -->
+    <div class="table">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr 
+            *ngFor="let user of admins" >
+            
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+</div>

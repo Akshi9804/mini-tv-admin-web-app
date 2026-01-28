@@ -1,0 +1,11 @@
+<div class="main">
+  <button class="menu-button" (click)="toggleMenu()">☰</button>
+  
+  <div class="menubar" [class.open]="menuClose">
+    <app-menubar></app-menubar>
+  </div>
+  
+  <div class="content">
+    <router-outlet></router-outlet> 
+  </div>
+</div>

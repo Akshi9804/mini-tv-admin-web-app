@@ -1,0 +1,74 @@
+<div class="episode" *ngIf="episode && series">
+
+  <!-- TITLE SECTION (SAME AS BEFORE) -->
+  <div class="episode_info">
+    <h1>{{ series.title }}</h1>
+    <h2>{{ episode.title }}</h2>
+  </div>
+
+  <!-- VIDEO + SIDEBOX ROW -->
+  <div class="episode_main">
+
+    <!-- VIDEO PLAYER -->
+    <div class="episode_video">
+      <video #videoPlayer
+             [poster]="episode.thumbnail"
+             controls
+             class="video_player">
+        <source [src]="episode.cdnUrl" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+
+    <!-- SIDEBOX -->
+    <div class="episode_sidebox">
+
+      <!-- DETAILS -->
+      <div class="episode_details_box">
+        <p><strong>Description:</strong> {{ episode.description }}</p>
+        <p><strong>Status:</strong> {{ episode.status }}</p>
+        <p><strong>Sequence:</strong> {{ episode.sequenceNumber }}</p>
+      </div>
+
+      <!-- PERFORMANCE (ONLY IF LISTED AND APPROVED) -->
+      <div class="episode_performance"
+           *ngIf="series.status === 'LISTED' && episode.status === 'APPROVED'">
+
+        <div class="stat_card">
+          <span class="material-icons">favorite</span>
+          <p>{{ likes }}</p>
+          <label>Likes</label>
+        </div>
+
+        <div class="stat_card">
+          <span class="material-icons">visibility</span>
+          <p>{{ viewsAndEarnings?.viewCount }}</p>
+          <label>Views</label>
+        </div>
+
+        <div class="stat_card">
+          <span class="material-icons">payments</span>
+          <p>₹{{ viewsAndEarnings?.earnings }}</p>
+          <label>Earnings</label>
+        </div>
+      </div>
+
+      
+
+    </div>
+    
+
+  </div>
+  <!-- ACTION BUTTONS -->
+      <div class="episode_actions" *ngIf="episode.status === 'DRAFT'">
+        <button class="approve_btn" (click)="approveEpisode(episode.id)">Approve Episode</button>
+      </div>
+
+      <div class="episode_actions" *ngIf="episode.status === 'APPROVED'">
+        <div>
+          <button class="reject_btn" (click)="rejectEpisode(episode.id)">Reject Episode</button>
+          <!-- <button class="delete_btn" (click)="openDeleteDialog()">Delete Episode</button> -->
+        </div>
+      </div>
+</div>
+

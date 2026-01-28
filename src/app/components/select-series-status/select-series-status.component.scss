@@ -1,0 +1,43 @@
+.select-series-status {
+  .series_header {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    margin-top: 30px;
+  }
+
+  .series_types {
+    display: flex;
+    justify-content: space-between;  
+    gap: 20px;    
+    padding: 30px;                   
+  }
+
+  .listed-series-card,
+.series-under-review-card {
+  width: 48%;
+  background-color: rgb(29, 185, 84);
+  border-radius: 20px;
+  padding: 20px;
+  transition: 0.2s ease;  
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 2px 4px 10px 4px rgb(200, 200, 200);
+    cursor: pointer;
+  }
+
+  a {
+    display: block;
+    text-decoration: none;
+    color: white;
+  }
+
+    .card-content {
+      display: flex;              
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}

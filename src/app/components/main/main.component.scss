@@ -1,0 +1,67 @@
+.main{
+    position: relative;
+}
+
+.menubar {
+    
+    height: 101%;
+    transition: transform 0.3s ease;
+    transform: translateX(-200%); /* Hidden by default */
+    display: inline;
+    position: sticky;
+    top: 0;
+    bottom: 0;
+}
+
+.menubar.open {
+    transform: translateX(0); /* Slide in */
+}
+
+.content {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 85%;
+    height: 100%;
+    margin-top: 20px;
+}
+
+@media screen and (max-width: 1040px) {
+    .menubar {
+        // display: none;
+        position: absolute;
+        z-index: 999; /* Ensure it appears above other content */
+        background-color: #f8f9fa;
+    }
+    .content{
+        width: 100%;  
+        display: flex; 
+        justify-content: center;
+        
+    }
+    .menu-button {
+        display: block;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 1000;
+        background-color: #000000;
+        color: white;
+        border: none;
+        padding: 10px;
+        font-size: 1.2rem;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+}
+
+@media (min-width: 1040px) {
+    .menu-button{
+        display: none;
+    }
+    .menubar{
+        transform: translateX(0%);
+    }
+}
+

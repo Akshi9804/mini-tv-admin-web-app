@@ -1,0 +1,20 @@
+<div class="series-under-review-page">
+    <h1 class="series-under-review-header">Series Unser Review</h1>
+    <div class="no-data" *ngIf="series.length==0">
+      <p >No series exist</p>
+    </div>
+    <div *ngIf="series.length>0">
+      <mat-grid-list cols="4" rowHeight="1:1">
+        <div class="series-card" *ngFor="let series of dataSource.data">
+          <a [routerLink]="['/admin/series',series.id]">
+            <mat-grid-tile>
+              <img [src]="series.thumbnail" alt="{{series.title}}" class="series-image" width="200px"/>
+              <div class="details">
+                <h3>{{series.title}}</h3>
+              </div>
+            </mat-grid-tile>
+          </a>
+        </div>
+      </mat-grid-list>
+    </div>
+</div>

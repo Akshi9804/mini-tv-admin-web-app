@@ -1,0 +1,25 @@
+<div class="menubar">
+  <div class="logo-box">
+  <a routerLink="/"><img class="logo" src="../../../assets/images/icon1.jpg" width="180px" /></a>
+  </div>
+  <ul>
+    <li [class.active]="isActive('/admin')">
+      <a routerLink="/admin">Home</a>
+    </li>
+    <li [class.active]="isActive('/admin/series')">
+      <a routerLink="/admin/series">Manage Series</a>
+    </li>
+    <li [class.active]="isActive('/admin/users')">
+      <a routerLink="/admin/users">Manage Users</a>
+    </li>
+    <li [class.active]="isActive('/admin/manage-admins')">
+      <a routerLink="/admin/manage-admins">Manage Admins</a>
+    </li>
+    <li [class.active]="isActive('/admin/creators')">
+      <a routerLink="/admin/creators">Reports</a>
+    </li>
+    <li [class.active]="isActive('/admin/account')">
+      <a routerLink="/admin/account">Account</a>
+    </li>
+  </ul>
+</div>
